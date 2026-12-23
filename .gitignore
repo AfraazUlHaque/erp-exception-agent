@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+ui/dist/
+
+# Ground-truth answers must stay out of the agent's reach and out of logs
+evals/answers_private/
+
+# Local state
+*.log
+*.sqlite3
