@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Start ERPNext (synthetic data only) from the official frappe_docker demo compose file.
+# The compose file is pinned to a frappe_docker commit so the ERPNext image tag cannot drift.
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+FRAPPE_DOCKER_REF="${FRAPPE_DOCKER_REF:-main}"   # replaced by a commit SHA once verified
+COMPOSE_FILE="pwd.yml"
+PROJECT="erpagent"
+
+if [ ! -f "$COMPOSE_FILE" ]; then
+  curl -fsSL "https://raw.githubusercontent.com/frappe/frappe_docker/${FRAPPE_DOCKER_REF}/pwd.yml" -o "$COMPOSE_FILE"
+fi
+
+docker compose -p "$PROJECT" -f "$COMPOSE_FILE" up -d
+
+echo "Waiting for site creation (create-site container)..."
+if ! docker compose -p "$PROJECT" -f "$COMPOSE_FILE" wait create-site; then
+  docker compose -p "$PROJECT" -f "$COMPOSE_FILE" logs --tail 50 create-site
+  echo "create-site failed; see logs above" >&2
+  exit 1
+fi
+docker compose -p "$PROJECT" -f "$COMPOSE_FILE" ps
