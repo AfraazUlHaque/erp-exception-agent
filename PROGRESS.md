@@ -13,7 +13,7 @@ and `docs/ERPNEXT_FACTS.md`.
 | Scope + assumptions | Done: `docs/SCOPE.md` (A1 confirmed, A2-A5 partly, rest unconfirmed) |
 | ERPNext running | Done in codespace: erpnext 16.64.0, frappe 16.68.0, all containers up |
 | Field names verified | Done: `docs/ERPNEXT_FACTS.md` (meta only; behaviour NOT RUN) |
-| LLM calls | NOT RUN: provider, model and budget not set. Budget used: 0 |
+| LLM choice | Gemini API free tier, `gemini-3.8-flash`, budget 0 (DECISIONS D4). No calls made yet. |
 
 ## How to work with the codespace
 - Private repo: `AfraazUlHaque/erp-exception-agent`. Codespace: `erp-agent-694gq677w95v34664`
@@ -24,8 +24,9 @@ and `docs/ERPNEXT_FACTS.md`.
   awake for about 7 hours once.
 
 ## Blocked on the author
-1. Section 0 settings: LLM_PROVIDER, LLM_MODEL, LLM_BUDGET_TOTAL.
-2. The LLM API key, set by the author as a Codespaces secret or in a `.env` inside the codespace.
+1. A Gemini API key from a project with no billing, stored by the author as the Codespaces
+   secret `GEMINI_API_KEY` with access to this repo.
+2. The free RPM/RPD shown for `gemini-3.8-flash` in the AI Studio rate-limit dashboard.
 3. Discovery interview answers (not blocking Phase 2).
 
 ## Next (Phase 2: short-quantity slice)
