@@ -14,7 +14,14 @@ if [ ! -f "$COMPOSE_FILE" ]; then
   curl -fsSL "https://raw.githubusercontent.com/frappe/frappe_docker/${FRAPPE_DOCKER_REF}/pwd.yml" -o "$COMPOSE_FILE"
 fi
 
-docker compose -p "$PROJECT" -f "$COMPOSE_FILE" up -d
+# Pull each distinct image once, one at a time. pwd.yml uses the same ERPNext image for
+# 8 services; letting `up` pull them in parallel unpacked every layer 8 times with the
+# containerd image store and filled the 32 GB disk (see docs/ENVIRONMENT.md).
+for image in $(docker compose -p "$PROJECT" -f "$COMPOSE_FILE" config --images | sort -u); do
+  docker pull --quiet "$image"
+done
+
+docker compose -p "$PROJECT" -f "$COMPOSE_FILE" up -d --pull never
 
 echo "Waiting for site creation (create-site container)..."
 if ! docker compose -p "$PROJECT" -f "$COMPOSE_FILE" wait create-site; then
