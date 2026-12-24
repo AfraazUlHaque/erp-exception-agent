@@ -5,7 +5,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-FRAPPE_DOCKER_REF="${FRAPPE_DOCKER_REF:-main}"   # replaced by a commit SHA once verified
+# frappe_docker commit checked 2026-12-24; its pwd.yml pins frappe/erpnext:v16.64.0
+FRAPPE_DOCKER_REF="${FRAPPE_DOCKER_REF:-a65dfa2b26ba2cf1d6ea99a0af158a9519d9ee1d}"
 COMPOSE_FILE="pwd.yml"
 PROJECT="erpagent"
 

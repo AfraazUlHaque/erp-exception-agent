@@ -21,3 +21,4 @@ evals/answers_private/
 # Local state
 *.log
 *.sqlite3
+erp/pwd.yml
